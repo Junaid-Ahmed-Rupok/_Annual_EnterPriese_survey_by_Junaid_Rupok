@@ -1,0 +1,71 @@
+{
+  "provenance": {
+    "source": "https://www.stats.govt.nz/information-releases/annual-enterprise-survey-2024-financial-year-provisional/",
+    "sha256": "bbc22a2ef8cae6c3de2f615c1b7c05774c095b96a928d74e4e4fc4c7ed14b1e8",
+    "python": "3.13.18",
+    "pandas": "3.1.2"
+  },
+  "rows": 55620,
+  "suppressed_share": 0.0433,
+  "duplicated_industries": 19,
+  "checks": [
+    {
+      "name": "row count",
+      "passed": true,
+      "detail": "55,620 of 55,620"
+    },
+    {
+      "name": "industry count",
+      "passed": true,
+      "detail": "139 of 139"
+    },
+    {
+      "name": "year coverage",
+      "passed": true,
+      "detail": "2013-2024"
+    },
+    {
+      "name": "surplus = income - expenditure + stock change",
+      "passed": true,
+      "detail": "100.0% of 1,652 disclosed cells"
+    },
+    {
+      "name": "assets = equity + liabilities",
+      "passed": true,
+      "detail": "100.0% of 1,658 disclosed cells"
+    },
+    {
+      "name": "divisions sum to total",
+      "passed": true,
+      "detail": "largest gap 0.00% over 12 years"
+    },
+    {
+      "name": "published income",
+      "passed": true,
+      "detail": "computed 979.6bn, published 980bn"
+    },
+    {
+      "name": "published expenditure",
+      "passed": true,
+      "detail": "computed 857.0bn, published 857bn"
+    },
+    {
+      "name": "published surplus",
+      "passed": true,
+      "detail": "computed 120.9bn, published 121bn"
+    },
+    {
+      "name": "published assets",
+      "passed": true,
+      "detail": "computed 2.93tn, published 2.9tn"
+    }
+  ],
+  "friedman": {
+    "statistic": 137.32500000000005,
+    "p_value": 2.4116321738635236e-22,
+    "kendalls_w": 0.8174107142857145,
+    "industries": 15,
+    "years": 12
+  },
+  "hhi": {}
+}

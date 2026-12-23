@@ -1,0 +1,18 @@
+industry,income,margin,median_margin,margin_iqr,income_cagr
+Wholesale Trade,157019,0.0348493,0.0434711,0.0067639,0.0596415
+Financial and Insurance Services,136335,0.361529,0.363723,0.100238,0.0704528
+Manufacturing,127367,0.0540171,0.0579055,0.0222228,0.0252905
+Retail Trade and Accommodation,119689,0.0553518,0.047276,0.0101269,0.0512331
+Construction,103945,0.0788398,0.0772241,0.0095729,0.0987869
+"Professional, Scientific, Technical, Administrative and Support Services",81660,0.142677,0.136241,0.0132132,0.0695899
+"Agriculture, Forestry and Fishing",54775,0.0996623,0.146724,0.0532937,0.0429865
+"Rental, Hiring and Real Estate Services",45865,0.287038,0.341209,0.0496864,0.0663104
+"Transport, Postal and Warehousing",37415,0.0634505,0.0909182,0.0272897,0.0519002
+Health Care and Social Assistance,29622,0.109952,0.126507,0.0193594,0.073908
+"Electricity, Gas, Water and Waste Services",28145,0.106342,0.140279,0.0320562,0.0393224
+"Arts, Recreation and Other Services",26496,0.137983,0.115305,0.0127702,0.0520678
+Information Media and Telecommunications,17165,0.0450918,0.0555537,0.0383275,0.0207094
+Education and Training,5972,0.0683188,0.0972902,0.0287971,0.0524873
+Mining,5758,0.0976033,0.157493,0.112083,-0.0301668
+"Public Order, Safety and Regulatory Services",2365,0.0752643,0.0734967,0.0100505,0.0848968
+"Public order, safety and regulatory services",,,0.059501,0,
