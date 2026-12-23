@@ -11,7 +11,7 @@ from typing import Any
 
 import pandas as pd
 
-from . import analysis, plots, quality
+from . import analysis, forensics, plots, quality
 from .ingest import load, sha256
 from .schema import SOURCE_PAGE
 
@@ -49,6 +49,7 @@ def build(csv: Path, out: Path) -> dict[str, Any]:
         "suppressed_share": round(float(df["suppressed"].mean()), 4),
         "duplicated_industries": quality.duplicated_industries(df),
         "checks": [c.as_dict() for c in checks],
+        "v1_replay": forensics.replay(csv),
         "friedman": asdict(test),
         "hhi": {int(str(year)): round(float(value), 1) for year, value in hhi.items()},
     }
@@ -86,7 +87,7 @@ def summary(metrics: dict[str, Any], series: pd.DataFrame, league: pd.DataFrame)
         "",
         "![Suppression](figures/suppression.png)",
         "",
-        "| Division | Income, NZ$bn | Margin | Median margin | Income CAGR |",
+        "| Division | Income, NZ$bn | Margin | Median margin | Income growth per year |",
         "|---|--:|--:|--:|--:|",
     ]
     lines += [

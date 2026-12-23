@@ -64,6 +64,10 @@ def load(path: Path) -> pd.DataFrame:
         raise ContractError(f"{int(unexplained.sum())} unparseable values, e.g. {tokens}")
     df["value"] = numeric.astype(float)
 
+    # Labels drift between releases ("Public Order" / "Public order"); codes do not.
+    latest = df.sort_values("year", kind="stable").drop_duplicates("industry_code", keep="last")
+    df["industry"] = df["industry_code"].map(latest.set_index("industry_code")["industry"])
+
     key = ["year", "level", "industry_code", "variable_code", "variable", "unit"]
     if df.duplicated(key).any():
         raise ContractError(f"{int(df.duplicated(key).sum())} rows share the key {key}")

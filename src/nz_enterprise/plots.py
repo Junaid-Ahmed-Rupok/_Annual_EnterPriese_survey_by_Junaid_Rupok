@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from textwrap import fill
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,11 +21,11 @@ def national(series: pd.DataFrame, path: Path) -> Path:
         fig, (left, right) = plt.subplots(1, 2, figsize=(12, 5.4), width_ratios=[3, 2])
         fig.subplots_adjust(left=0.06, right=0.97, wspace=0.18)
         years = series.index
-        for column, colour in (("income", BLUE), ("expenditure", ORANGE)):
+        for column, colour, lift in (("income", BLUE, 9), ("expenditure", ORANGE, -24)):
             left.plot(years, series[column] / 1e3, color=colour)
             end = series[column].iloc[-1] / 1e3
             left.annotate(
-                f"{column.title()} {end:,.0f}", (years[-1], end), (-6, 9), size=10,
+                f"{column.title()} {end:,.0f}", (years[-1], end), (0, lift), size=10,
                 textcoords="offset points", ha="right",
             )  # fmt: skip
         left.fill_between(
@@ -61,7 +62,7 @@ def margin_heatmap(divisions: pd.DataFrame, path: Path) -> Path:
         for (row, col), value in np.ndenumerate(table.to_numpy()):
             text = "C" if np.isnan(value) else f"{value:.0%}"
             ax.text(col + 0.5, row + 0.5, text, ha="center", va="center", size=9, color=INK)
-        ax.set_yticks(np.arange(len(table)) + 0.5, table.index)
+        ax.set_yticks(np.arange(len(table)) + 0.5, [fill(str(n), 44) for n in table.index])
         ax.set_xticks(np.arange(table.shape[1]) + 0.5, table.columns)
         ax.invert_yaxis()
         ax.spines["bottom"].set_visible(False)
@@ -86,7 +87,7 @@ def risk_return(league: pd.DataFrame, path: Path) -> Path:
             edgecolor=SURFACE, linewidth=2,
         )  # fmt: skip
         notable = set(data["median_margin"].nlargest(4).index)
-        notable |= set(data["margin_iqr"].nlargest(3).index) | set(data["income"].nlargest(3).index)
+        notable |= set(data["margin_iqr"].nlargest(3).index)
         for name in notable:
             point = (data.loc[name, "margin_iqr"], data.loc[name, "median_margin"])
             radius = float(np.sqrt(size[name]) / 2)
@@ -167,7 +168,7 @@ def imputation_fingerprint(quartiles: pd.DataFrame, mean: float, path: Path) -> 
             path,
             f"One number, {mean:,.2f}, shows up everywhere",
             f"In {rows} of {len(data)} variables a quartile lands exactly on the global mean "
-            "that v1 used to fill confidential cells",
+            "that v1 wrote over every value it could not read",
             "Source: statistics saved in archive/v1-original-eda/Annual_EnterPriese_survey.ipynb.",
         )
 

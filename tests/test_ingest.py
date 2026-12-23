@@ -48,3 +48,11 @@ def test_download_is_atomic_and_reuses_file(tmp_path):
     assert not list(target.parent.glob("*.part"))
     source.write_text("changed")
     assert ingest.download(tmp_path / "raw", url=source.as_uri()).read_text() == "hello"
+
+
+def test_label_drift_is_resolved_to_the_latest_name(tmp_path):
+    raw = synthetic.frame()
+    old = raw["Year"].eq("2013") & raw["Industry_code_NZSIOC"].eq("AA")
+    raw.loc[old, "Industry_name_NZSIOC"] = "DIVISION a"
+    df = ingest.load(synthetic.write(tmp_path / "drift.csv", raw))
+    assert set(df.loc[df["industry_code"].eq("AA"), "industry"]) == {"Division A"}

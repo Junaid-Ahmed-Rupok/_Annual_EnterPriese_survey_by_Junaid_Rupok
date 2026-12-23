@@ -52,3 +52,11 @@ def test_a_single_industry_cannot_outearn_the_economy():
     industry = forensics.quartiles(NOTEBOOK, "Industry_name_NZSIOC")
     economy = forensics.quartiles(NOTEBOOK, "Variable_name").loc["total income", "max"]
     assert industry.loc["petroleum and coal product manufacturing", "max"] > 4 * economy
+
+
+def test_replay_separates_commas_from_confidential_cells(csv, raw):
+    result = forensics.replay(csv)
+    assert result["confidential"] == (raw["Value"] == "C").sum()
+    assert result["real_numbers_lost_to_commas"] == raw["Value"].str.contains(",").sum()
+    parts = result["confidential"] + result["real_numbers_lost_to_commas"]
+    assert result["overwritten"] == parts
