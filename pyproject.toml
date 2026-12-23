@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nz-enterprise"
+version = "2.0.0"
+description = "Reproducible analytics pipeline for New Zealand's Annual Enterprise Survey (FY2013-FY2024)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Sarder Junaid Ahmed" }]
+keywords = ["official-statistics", "data-quality", "reproducible-research", "new-zealand"]
+dependencies = ["matplotlib>=3.8", "numpy>=1.26", "pandas>=2.2", "scipy>=1.12"]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.10", "pandas-stubs>=2.2", "pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+aes = "nz_enterprise.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Junaid-Ahmed-Rupok/_Annual_EnterPriese_survey_by_Junaid_Rupok"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nz_enterprise"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["archive"]
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "N", "PL", "RUF", "SIM", "UP"]
+ignore = ["PLR0913", "PLR2004"]
+
+[tool.mypy]
+files = ["src"]
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85

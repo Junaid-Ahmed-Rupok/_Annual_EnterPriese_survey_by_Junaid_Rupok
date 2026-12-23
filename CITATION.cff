@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "NZ Enterprise: a reproducible pipeline for the Annual Enterprise Survey"
+type: software
+version: 2.0.0
+license: MIT
+authors:
+  - family-names: Ahmed
+    given-names: Sarder Junaid
+repository-code: "https://github.com/Junaid-Ahmed-Rupok/_Annual_EnterPriese_survey_by_Junaid_Rupok"
