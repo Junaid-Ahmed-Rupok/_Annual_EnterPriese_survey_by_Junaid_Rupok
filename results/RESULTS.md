@@ -2,7 +2,7 @@
 
 **Not published by Stats NZ:** 4.3% of 55,620 cells. They stay missing.
 
-**Do divisions differ in margin?** Friedman chi-squared = 137.3, p = 2.4e-22, Kendall's W = 0.82 (15 divisions over 12 years).
+**Do divisions differ in margin?** Friedman chi-squared = 147.5, p = 7.6e-24, Kendall's W = 0.82 (16 divisions over 12 years).
 
 ![National series](figures/national.png)
 
@@ -12,7 +12,7 @@
 
 ![Suppression](figures/suppression.png)
 
-| Division | Income, NZ$bn | Margin | Median margin | Income CAGR |
+| Division | Income, NZ$bn | Margin | Median margin | Income growth per year |
 |---|--:|--:|--:|--:|
 | Wholesale Trade | 157.0 | 3.5% | 4.3% | 6.0% |
 | Financial and Insurance Services | 136.3 | 36.2% | 36.4% | 7.0% |
@@ -29,8 +29,7 @@
 | Information Media and Telecommunications | 17.2 | 4.5% | 5.6% | 2.1% |
 | Education and Training | 6.0 | 6.8% | 9.7% | 5.2% |
 | Mining | 5.8 | 9.8% | 15.7% | -3.0% |
-| Public Order, Safety and Regulatory Services | 2.4 | 7.5% | 7.3% | 8.5% |
-| Public order, safety and regulatory services | not published | not published | 6.0% | not published |
+| Public Order, Safety and Regulatory Services | 2.4 | 7.5% | 7.2% | 7.7% |
 
 **Quality gates: 10 of 10 passed**
 
