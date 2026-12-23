@@ -22,16 +22,17 @@ def national(series: pd.DataFrame, path: Path) -> Path:
         fig, (left, right) = plt.subplots(1, 2, figsize=(12, 5.4), width_ratios=[3, 2])
         fig.subplots_adjust(left=0.06, right=0.97, wspace=0.18)
         years = series.index
-        for column, colour, lift in (("income", BLUE, 9), ("expenditure", ORANGE, -46)):
+        for column, colour in (("income", BLUE), ("expenditure", ORANGE)):
             left.plot(years, series[column] / 1e3, color=colour)
             end = series[column].iloc[-1] / 1e3
             left.annotate(
-                f"{column.title()} {end:,.0f}", (years[-1], end), (0, lift), size=10,
-                textcoords="offset points", ha="right",
+                f"{column.title()}\n{end:,.0f}", (years[-1], end), (8, 0), size=10,
+                textcoords="offset points", ha="left", va="center",
             )  # fmt: skip
         left.fill_between(
             years, series["income"] / 1e3, series["expenditure"] / 1e3, color=BLUE, alpha=0.15
         )
+        left.set_xlim(years[0] - 0.4, years[-1] + 2.1)
         left.set_title("NZ$ billions", loc="left", size=10, color=MUTED)
         right.plot(years, series["margin"], color=AQUA)
         right.set_title("Surplus before tax, share of income", loc="left", size=10, color=MUTED)
