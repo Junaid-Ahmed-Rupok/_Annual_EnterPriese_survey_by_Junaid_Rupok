@@ -22,7 +22,7 @@ def national(series: pd.DataFrame, path: Path) -> Path:
         fig, (left, right) = plt.subplots(1, 2, figsize=(12, 5.4), width_ratios=[3, 2])
         fig.subplots_adjust(left=0.06, right=0.97, wspace=0.18)
         years = series.index
-        for column, colour, lift in (("income", BLUE, 9), ("expenditure", ORANGE, -24)):
+        for column, colour, lift in (("income", BLUE, 9), ("expenditure", ORANGE, -46)):
             left.plot(years, series[column] / 1e3, color=colour)
             end = series[column].iloc[-1] / 1e3
             left.annotate(
