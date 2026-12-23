@@ -141,7 +141,7 @@ def suppression(df: pd.DataFrame, by: str) -> pd.Series:
 
 
 def imputation_bias(df: pd.DataFrame) -> pd.DataFrame:
-    """What v1 did: fill suppressed cells with one global mean, then summarise by unit."""
+    """Effect of filling only the suppressed cells with one global mean, by unit."""
     filled = df["value"].fillna(df["value"].mean())
     return pd.DataFrame(
         {

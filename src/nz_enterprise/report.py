@@ -32,6 +32,9 @@ def build(csv: Path, out: Path) -> dict[str, Any]:
     plots.risk_return(league, figures / "risk_return.png")
     plots.suppression(quality.suppression(df, "variable"), figures / "suppression.png")
 
+    replay = forensics.replay(csv)
+    plots.lost_numbers(replay, figures / "v1_lost_numbers.png")
+
     tables = out / "tables"
     tables.mkdir(parents=True, exist_ok=True)
     series.to_csv(tables / "national.csv", float_format="%.6g")
@@ -49,7 +52,7 @@ def build(csv: Path, out: Path) -> dict[str, Any]:
         "suppressed_share": round(float(df["suppressed"].mean()), 4),
         "duplicated_industries": quality.duplicated_industries(df),
         "checks": [c.as_dict() for c in checks],
-        "v1_replay": forensics.replay(csv),
+        "v1_replay": replay,
         "friedman": asdict(test),
         "hhi": {int(str(year)): round(float(value), 1) for year, value in hhi.items()},
     }

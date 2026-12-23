@@ -21,7 +21,7 @@ def test_report_end_to_end(csv, tmp_path):
     metrics = json.loads((out / "metrics.json").read_text())
     assert len(metrics["provenance"]["sha256"]) == 64
     figures = sorted((out / "figures").glob("*.png"))
-    assert len(figures) == 4
+    assert len(figures) == 5
     assert all(f.read_bytes().startswith(PNG) for f in figures)
 
     text = readme.read_text()
@@ -57,8 +57,8 @@ def test_fetch_skips_existing(csv):
 
 
 def test_audit_rebuilds_readme_figures(tmp_path, monkeypatch):
-    for part in ("archive", "data"):
+    for part in ("archive", "data", "results"):
         shutil.copytree(ROOT / part, tmp_path / part)
     monkeypatch.chdir(tmp_path)
     assert main(["audit", "--out", "assets"]) == 0
-    assert len(list((tmp_path / "assets").glob("*.png"))) == 3
+    assert len(list((tmp_path / "assets").glob("*.png"))) == 4

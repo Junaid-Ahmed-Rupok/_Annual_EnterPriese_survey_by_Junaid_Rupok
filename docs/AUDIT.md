@@ -1,10 +1,10 @@
 # Audit of version 1
 
-Version 1 was a single notebook. I kept it, unedited, in [`archive/v1-original-eda`](../archive/v1-original-eda). Everything below is recovered from its saved outputs by `nz_enterprise.forensics`, and `tests/test_forensics.py` checks it on every commit.
+Version 1 was a single notebook. I kept it, unedited, in [`archive/v1-original-eda`](../archive/v1-original-eda). The evidence comes from its saved outputs and from replaying its logic on the raw file (`nz_enterprise.forensics`). `tests/test_forensics.py` checks the numbers on every commit.
 
 | # | What v1 did | Evidence | What v2 does |
 |---|---|---|---|
-| 1 | Filled confidential cells with one global mean | The mean, 19,857.16, is also the 75th and the 95th percentile. At least 20% of rows hold it | Leaves them missing and reports the share |
+| 1 | Could not read numbers with commas, and filled every unread cell with one global mean | The mean, 19,857.16, is also the upper quartile. The replay reproduces it exactly: 12,750 published figures from FY2013 to FY2019 and 2,406 confidential cells were overwritten, 27.2% of all rows | Parses every published figure, stops on anything unknown, and leaves confidential cells missing |
 | 2 | Averaged dollars, NZ$ millions and percentages together | Petroleum's peak "value" is over four times the income of the whole economy | Never mixes units |
 | 3 | Used every hierarchy level at once | Industry codes `CC15` and `CC151` have identical statistics | Uses one level at a time |
 | 4 | Described the data as one year | Each main variable has 1,668 rows, which is 139 industries × 12 years | Analyses FY2013 to FY2024 |

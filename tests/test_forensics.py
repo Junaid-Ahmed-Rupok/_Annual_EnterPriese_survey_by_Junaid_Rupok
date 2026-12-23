@@ -1,5 +1,6 @@
 """These numbers back the README's audit claims. If one changes, the README is wrong."""
 
+import json
 from pathlib import Path
 
 import numpy as np
@@ -60,3 +61,11 @@ def test_replay_separates_commas_from_confidential_cells(csv, raw):
     assert result["real_numbers_lost_to_commas"] == raw["Value"].str.contains(",").sum()
     parts = result["confidential"] + result["real_numbers_lost_to_commas"]
     assert result["overwritten"] == parts
+
+
+def test_published_replay_reproduces_v1_exactly():
+    metrics = json.loads((NOTEBOOK.parents[2] / "results/metrics.json").read_text())
+    replayed = metrics["v1_replay"]
+    assert replayed["mean"] == replayed["upper_quartile"] == forensics.global_mean(NOTEBOOK)
+    assert replayed["real_numbers_lost_to_commas"] == 12_750
+    assert replayed["confidential"] == 2_406

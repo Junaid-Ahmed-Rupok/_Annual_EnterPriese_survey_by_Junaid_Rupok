@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from textwrap import fill
+from typing import Any
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -170,6 +171,29 @@ def imputation_fingerprint(quartiles: pd.DataFrame, mean: float, path: Path) -> 
             f"In {rows} of {len(data)} variables a quartile lands exactly on the global mean "
             "that v1 wrote over every value it could not read",
             "Source: statistics saved in archive/v1-original-eda/Annual_EnterPriese_survey.ipynb.",
+        )
+
+
+def lost_numbers(replay: dict[str, Any], path: Path) -> Path:
+    """Published figures that v1 erased, by survey year."""
+    lost = pd.Series(replay["commas_by_year"])
+    with style():
+        fig, ax = plt.subplots(figsize=(12, 5))
+        fig.subplots_adjust(left=0.06, right=0.97)
+        ax.bar(lost.index, lost, color=ORANGE, width=0.72)
+        for x, value in enumerate(lost):
+            ax.text(x, value + 35, f"{value:,}", ha="center", size=11, weight="bold")
+        ax.set_ylim(0, lost.max() * 1.15)
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
+        ax.grid(axis="x", visible=False)
+        affected = lost[lost > 0].index
+        return finish(
+            fig,
+            path,
+            f"A comma erased {replay['real_numbers_lost_to_commas']:,} real numbers",
+            f"Published figures that v1 overwrote with {replay['mean']:,.2f}, by financial year. "
+            f"Only {affected[0]} to {affected[-1]} were written like 541,042",
+            STATS_NZ,
         )
 
 

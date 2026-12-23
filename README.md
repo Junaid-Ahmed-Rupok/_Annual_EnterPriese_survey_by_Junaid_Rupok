@@ -15,11 +15,15 @@ Version 1 of this project was a notebook with tidy charts and p-values below 0.0
 
 ![Quartiles of 14 financial variables. In four of them, a quartile equals 19,857.16, the global mean](assets/imputation_fingerprint.png)
 
-Stats NZ hides confidential cells behind a `C`. Version 1 had filled each one with the same global average, so **at least one row in five was a number nobody reported**. That average also mixed dollars, millions of dollars and percentages.
+The cause was a comma. The official file writes older figures as `541,042` and newer ones as `979594`. Version 1 could not read the commas, treated those figures as missing, and wrote the global average over them.
+
+![12,750 published figures were overwritten, all from 2013 to 2019](assets/lost_numbers.png)
+
+**That wiped out 12,750 real figures**, plus 2,406 cells that Stats NZ keeps confidential. In total, 27% of the dataset was one repeated number. Replaying version 1's logic on the raw file gives 19,857.16 again, to the cent.
 
 | Version 1 said | The evidence | Version 2 |
 |---|---|---|
-| No missing values | They had been overwritten with 19,857.16 | Missing stays missing, and is measured |
+| No missing values | 15,156 cells had been overwritten with 19,857.16 | Every published figure is read. Confidential cells stay missing |
 | Petroleum is the top industry | One "value" was four times the whole economy's income, because it was in another unit | One unit at a time |
 | The data covers one year | 139 industries × 12 years | FY2013 to FY2024 |
 | ANOVA proves the differences | The same industries repeat every year | Friedman test with an effect size |

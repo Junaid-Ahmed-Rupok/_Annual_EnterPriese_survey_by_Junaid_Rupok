@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
 from collections.abc import Sequence
@@ -14,6 +15,7 @@ from . import forensics, ingest, plots, quality, report
 from .schema import FILE_NAME
 
 NOTEBOOK = Path("archive/v1-original-eda/Annual_EnterPriese_survey.ipynb")
+METRICS = Path("results/metrics.json")
 PUBLISHED = Path("data/reference/published_industries.csv")
 
 
@@ -41,6 +43,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         mean = forensics.global_mean(NOTEBOOK)
         table = forensics.quartiles(NOTEBOOK, "Variable_name")
         plots.imputation_fingerprint(table, mean, args.out / "imputation_fingerprint.png")
+        replay = json.loads(METRICS.read_text(encoding="utf-8"))["v1_replay"]
+        plots.lost_numbers(replay, args.out / "lost_numbers.png")
         published = pd.read_csv(PUBLISHED)
         plots.sector_growth(published, args.out / "sector_growth.png")
         plots.sector_margin(published, args.out / "sector_margin.png")
